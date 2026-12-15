@@ -8,9 +8,9 @@
 
 ## Screenshots & Gameplay
 
-![Freeplay Sandbox Gameplay](path/to/screenshot1.png)
+![Freeplay Sandbox Gameplay](src/d1.png)
 
-*(Tip: Create an `assets` or `screenshots` folder in your repo, upload 2–3 PNG/JPG screenshots, and replace the path above so Google Images and players can preview your game.)*
+
 
 ---
 

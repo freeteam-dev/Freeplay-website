@@ -1,77 +1,68 @@
-[Freeplay Sandbox]
+# Freeplay Sandbox
 
-[One-sentence hook describing your game—e.g., A fast-paced 3D physics sandbox where you build, test, and break anything.]
+**Freeplay Sandbox** is a free indie sandbox game built with Godot Engine where you can build, experiment, and explore without limits.
 
+> **[Download the Latest Version on GitHub Releases](../../releases/latest)**
 
+---
 
-🎮 About the Game
+## Screenshots & Gameplay
 
-Write a short, engaging 2–3 sentence overview of what players do in the game, the core gameplay loop, and the vibe or setting.
+![Freeplay Sandbox Gameplay](path/to/screenshot1.png)
 
-✨ Key Features
+*(Tip: Create an `assets` or `screenshots` folder in your repo, upload 2–3 PNG/JPG screenshots, and replace the path above so Google Images and players can preview your game.)*
 
-• Feature One: Brief description of a core mechanic or mode.
-• Feature Two: Brief description of another standout feature.
-• Feature Three: Brief description of customization, physics, multiplayer, etc.
-• Free to Play: 100% free with no ads or microtransactions.
+---
 
-📸 Screenshots
+## Features
 
+* **Open Sandbox Freedom:** Spawn objects, test physics, and create your own setups.
+* **Lightweight & Accessible:** Runs smoothly on a wide range of PC hardware.
+* **Completely Free:** Free to download and play with no hidden costs.
+* **[Add Your Main Feature Here]:** [Briefly describe what makes your sandbox unique—e.g., custom maps, NPCs, building tools, or vehicles.]
 
-Gameplay	Environment	
+---
 
+## How to Download & Play
 
-⬇️ How to Download & Play
+1. Go to the **[Releases Page](../../releases/latest)**.
+2. Download the `.zip` archive for your operating system (e.g., `Freeplay-Sandbox-Windows.zip` or `Freeplay-Sandbox-Linux.zip`).
+3. Extract the entire `.zip` folder to a location on your computer.
+4. Double-click the executable file (`Freeplay Sandbox.exe` on Windows) to launch the game.
 
-This repository hosts official compiled builds and documentation for [Game Name] (source code is closed).
-1. Go to the Releases Page.
-2. Download the archive for your operating system under Assets:
-	• Windows: [GameName]-Windows.zip
-	• Linux: [GameName]-Linux.tar.gz
-	• macOS: [GameName]-macOS.zip
-3. Extract the archive to a folder of your choice.
-4. Run [GameName].exe (or the executable for your platform).
-Note: Because indie builds are not always code-signed, Windows SmartScreen or macOS Gatekeeper may show a warning on first launch. Click More info → Run anyway (Windows) or allow the app in System Settings → Privacy & Security (macOS).
+### System Requirements
+* **OS:** Windows 7 / 10 / 11 or Linux (64-bit)
+* **Graphics:** OpenGL 3.3 compatible GPU
+* **Storage:** [e.g., 200 MB] available space
 
-💻 System Requirements
+---
 
+## Controls
 
-Component	Minimum	Recommended
-OS
-	Windows 10 / Ubuntu 20.04+	Windows 10/11 / Modern Linux
-Processor
-	Dual-Core 2.0 GHz	Quad-Core 3.0 GHz+
-Memory
-	4 GB RAM	8 GB RAM
-Graphics
-	OpenGL 3.3 / DirectX 11 compatible	Dedicated GPU (GTX 1050 or newer)
-Storage
-	500 MB available space	1 GB available space
+| Action | Key / Input |
+| :--- | :--- |
+| **Move** | `W` `A` `S` `D` |
+| **Jump** | `Space` |
+| **Spawn Menu** | `[e.g., Q or Tab]` |
+| **Interact / Grab** | `[e.g., E or Left Click]` |
+| **Pause / Settings** | `Esc` |
 
+---
 
-🕹️ Default Controls
+## FAQ & Troubleshooting
 
+* **Windows SmartScreen Warning:** Because this is an independent free release without a paid code-signing certificate, Windows may show a *"Windows protected your PC"* popup. Click **More info** -> **Run anyway** to start the game.
+* **Where is the source code?** Freeplay Sandbox is a freeware, closed-source project. This repository is used for official binary releases, patch notes, and player bug reports.
 
-Action	Key / Input
-Move
-	W A S D
-Jump
-	Space
-Interact / Grab
-	E / Left Click
-Spawn Menu / Inventory
-	Q / Tab
-Pause / Settings
-	Esc
+---
 
+## Bug Reports & Feedback
 
-🐛 Bug Reports & Feedback
+Found a bug or have a suggestion? Open an issue on the **[Issues Tab](../../issues)** with your operating system and a brief description of what happened.
 
-Found a bug or have a suggestion?
-• Open a new report on the Issues Tab.
-• Please include your OS, game version, and steps to reproduce the issue (plus screenshots or crash logs if available).
+---
 
-📜 License & Credits
+## License
 
-• License: [Game Name] is freeware. All rights reserved. You may download, play, and stream/record gameplay for free, but you may not redistribute, sell, or decompile the game. See the LICENSE file for full terms.
-• Built With: Godot Engine (or list your engine and third-party asset credits here).
+Copyright © 2026 [Your Name or Studio Name]. All Rights Reserved.  
+Freeplay Sandbox is free to download and play for personal, non-commercial use. Redistribution, decompilation, or modification of the game files without permission is prohibited.

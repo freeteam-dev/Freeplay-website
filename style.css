@@ -1,0 +1,260 @@
+
+/* Freeplay / Farid's Mod — classic Steam 2014 + Windows Aero inspired skin */
+:root{
+  color-scheme:dark;
+  --bg:#101923; --panel:#172635; --panel2:#1d3448; --blue:#66c0f4;
+  --blue2:#3d789e; --text:#d6e3ed; --muted:#91a8b8; --line:#31536b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#203b50 0,#142332 48%,#0d151e 100%);font:14px/1.55 Arial,Helvetica,sans-serif;color:var(--text)}
+a{color:#9bd7f5}
+a:hover{color:#fff}
+img{max-width:100%}
+.topbar{position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:76px;padding:8px max(22px,calc((100% - 1240px)/2));background:linear-gradient(#293f50 0%,#1c2c3a 48%,#111c27 100%);border-top:1px solid #52758c;border-bottom:1px solid #050a0e;box-shadow:0 2px 9px #0009}
+.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}
+.logo{display:flex;align-items:center;color:#9bd7f5;font-size:26px;font-weight:bold;text-shadow:0 1px 2px #000}
+.logo img{height:58px;width:auto;object-fit:contain}
+.nav,.main-menu{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.nav a,.main-menu a{display:flex;align-items:center;padding:9px 12px;color:#c7d5e0;text-decoration:none;border:1px solid transparent;border-radius:3px;text-shadow:0 1px #000;transition:.15s}
+.nav a:hover,.main-menu a:hover{color:#fff;background:linear-gradient(#416783,#24465e);border-color:#6a9bb7;box-shadow:inset 0 1px #a8d9ef55,0 1px 4px #0008}
+.icon,.menu-icon,.nav-icon{width:16px;height:16px;margin-right:7px;object-fit:contain;image-rendering:auto}
+.hero{position:relative;width:100%;min-height:clamp(240px,42vh,440px);height:auto;padding:clamp(44px,7vw,84px) clamp(16px,4vw,28px);background-color:#0e1b27;background-image:url("screenshots/h1.PNG");background-position:center center;background-size:cover;background-repeat:no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;border-bottom:1px solid #46647a}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#08111bd9,#0c1b2a77,#08111bd9)}
+.hero-content{position:relative;z-index:1;width:100%;max-width:900px;min-width:0;margin:0 auto}
+.hero-content h1,.hero h1{font-size:clamp(28px,5.5vw,64px);line-height:1.1;margin:0 0 12px;color:#fff;text-shadow:0 3px 8px #000;overflow-wrap:anywhere}
+.hero-content p,.hero p{font-size:clamp(15px,2vw,19px);color:#d6e3ed;text-shadow:0 2px 5px #000;line-height:1.55;max-width:65ch;margin:0 auto}
+.hero-buttons{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.play-btn,.workshop-btn,.btn,.download-btn,.read-btn,.favorite-btn{display:inline-block;text-decoration:none;text-align:center;padding:11px 18px;border:1px solid #5686a4;border-radius:3px;color:#eaf7ff;background:linear-gradient(#477c9d,#28516d 52%,#1b3b53);box-shadow:inset 0 1px #b7e6ff66,0 2px 5px #0008;text-shadow:0 1px 2px #000;cursor:pointer;transition:.15s}
+.play-btn{font-size:19px;padding:14px 26px;background:linear-gradient(#8fcf42,#5d941e 55%,#3d6818);border-color:#a2d46a}
+.play-btn:hover,.download-btn:hover{filter:brightness(1.18);color:#fff}
+.workshop-btn:hover,.btn:hover,.read-btn:hover,.favorite-btn:hover{background:linear-gradient(#5b94b8,#32617f);color:#fff}
+.main,.news-container,.container{width:min(1200px,calc(100% - 36px));margin:30px auto;padding:0}
+.main{padding:20px 0}
+.section-title{font-size:27px;color:#fff;border-left:4px solid var(--blue);padding:4px 0 4px 13px;margin:30px 0 18px;text-shadow:0 1px #000}
+.screenshot-grid,.features,.workshop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.screenshot,.feature,.news-box,.news-post,.workshop-item,.item,.notice-box,.community,.login-box{background:linear-gradient(145deg,#20394d,#142535);border:1px solid var(--line);box-shadow:0 3px 9px #0006,inset 0 1px #ffffff0b}
+.screenshot,.workshop-item{overflow:hidden;transition:.16s}
+.screenshot:hover,.workshop-item:hover{border-color:#72bfe8;box-shadow:0 0 12px #4c9bc455}
+.screenshot img{display:block;width:100%;height:190px;object-fit:cover}
+.screenshot-text,.news-content,.item-content{padding:16px}
+.screenshot-text h3{margin:0 0 8px;color:#fff}
+.features{margin:20px 0}
+.feature{padding:22px;text-align:center}
+.feature img{width:44px;height:44px;object-fit:contain}
+.community{padding:26px;text-align:center}
+.community-stats{display:flex;justify-content:center;gap:48px;flex-wrap:wrap;margin-top:20px}
+.stat{font-size:32px;color:var(--blue)} .stat-text,.desc,.item-author{color:var(--muted)}
+.news-box,.news-post{margin-bottom:22px;overflow:hidden}
+.news-box>img,.news-post>img{display:block;width:100%;max-height:320px;object-fit:cover}
+.news-date{color:var(--blue);margin-bottom:8px}
+.news-content h2{margin:0 0 10px;color:#fff}
+.footer{margin-top:45px;padding:22px;text-align:center;color:#91a8b8;background:linear-gradient(#1b2c3b,#101923);border-top:1px solid #36566c}
+.search-top{width:min(320px,100%)}
+.search-top input{width:100%;padding:10px 12px;color:#fff;background:#0e1b27;border:1px solid #456b84;border-radius:3px;box-shadow:inset 0 2px 5px #0008}
+.search-top input:focus{outline:1px solid var(--blue)}
+.nav,.main-menu{gap:4px}
+.nav button,.filter-btn{padding:9px 13px;color:#d6e3ed;background:linear-gradient(#2c4b61,#1b3448);border:1px solid #456b84;border-radius:3px;cursor:pointer}
+.nav button:hover,.filter-btn:hover,.nav button.active{background:linear-gradient(#5794b9,#2b5b79);color:white}
+.workshop-grid{padding:20px 0}
+.workshop-item img.banner{display:block;width:100%;height:175px;object-fit:cover}
+.category{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;margin-bottom:9px;border:1px solid #52748a;border-radius:2px;color:#fff;background:#285675;font-size:12px;font-weight:bold}
+.category-icon{width:16px;height:16px;object-fit:contain}
+.maps-category{background:#245c8a}.vehicles-category{background:#76502c}.entities-category{background:#553c7a}.weapons-category,.npc-category{background:#762f36}.skins-category{background:#286746}
+.item{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px;margin:12px 0}
+.left-container{display:flex;align-items:center;gap:14px;min-width:0}
+.game-icon{width:64px;height:64px;object-fit:contain;background:#0d1822;border:1px solid #38566c;padding:3px}
+.title,.item-title{font-size:22px;color:#fff}.tag{font-size:11px;color:#8bc53f;font-weight:bold;letter-spacing:.5px}.size-tag{color:#8bc53f}
+.notice-box{padding:15px;margin:15px 0;color:#c7d5e0}
+.tabs{display:flex;gap:2px;background:#10202d;border-bottom:3px solid #4d8caf}
+.tab{padding:11px 17px;background:#1a2e3e;color:#c7d5e0;border:1px solid #35566b}
+.tab.active{background:linear-gradient(#5794b9,#2c5c7a);color:#fff}
+.content{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(230px,1fr);gap:15px;padding:15px;background:#172a3a;border:1px solid #35566b}
+.left,.right{padding:13px;background:#10202d;border:1px solid #2b485d;min-width:0}
+.main-image img{display:block;width:100%;height:min(55vw,520px);object-fit:contain;background:#05090d}
+.thumbs{display:flex;gap:7px;margin-top:10px;overflow-x:auto}
+.thumbs img{width:120px;height:70px;object-fit:cover;border:2px solid #29485e;cursor:pointer}
+.thumbs img:hover{border-color:var(--blue)}
+.preview{padding:10px;background:#dce7ec;text-align:center}
+.preview img{max-height:200px;object-fit:contain}
+.info{margin-top:16px;line-height:1.9}.info b{color:var(--blue)}
+.buttons{display:flex;flex-direction:column;gap:9px;margin-top:18px}
+.rating{color:#8bc53f;text-align:right;font-size:28px}
+.titlebar{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:12px}
+.container{width:min(1250px,calc(100% - 30px))}
+.no-results{text-align:center;padding:40px;color:var(--muted);display:none}
+.login-box{max-width:360px;margin:50px auto;padding:22px}
+.login-box input{width:100%;padding:11px;margin:7px 0;background:#0d1a25;border:1px solid #42647a;color:white}
+.login-box button{width:100%;padding:11px;background:linear-gradient(#5794b9,#28516d);border:1px solid #6d9db8;color:#fff;cursor:pointer}
+@media(max-width:760px){
+ .topbar{position:relative;padding:10px 14px;align-items:flex-start;flex-direction:column}
+ .topbar-inner{align-items:flex-start;flex-direction:column}
+ .logo img{height:48px}
+ .nav,.main-menu{width:100%;gap:3px}
+ .nav a,.main-menu a{padding:8px}
+ .hero{min-height:240px;padding:42px 16px}
+ .hero-content p,.hero p{font-size:16px}
+ .main,.news-container{width:calc(100% - 24px)}
+ .content{grid-template-columns:1fr}
+ .item{align-items:flex-start;flex-direction:column}
+ .titlebar{flex-direction:column}
+ .rating{text-align:left}
+}
+
+
+.btn-disabled, .play-btn.disabled{
+  background:linear-gradient(#2d3f4d,#1d2b36);
+  border-color:#445c6e;
+  color:#8da4b5;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+.btn-disabled:hover, .play-btn.disabled:hover{
+  filter:none;
+  background:linear-gradient(#2d3f4d,#1d2b36);
+  color:#8da4b5;
+}
+.coming-soon-banner{
+  background:linear-gradient(145deg,#20394d,#142535);
+  border:1px solid var(--line);
+  box-shadow:0 3px 9px #0006,inset 0 1px #ffffff0b;
+  padding:60px 24px;
+  margin:30px auto;
+  width:min(900px,calc(100% - 36px));
+  text-align:center;
+}
+.coming-soon-banner h2{
+  font-size:34px;
+  color:#fff;
+  margin:0 0 12px;
+  text-shadow:0 2px 4px #000;
+}
+.coming-soon-banner p{
+  font-size:17px;
+  color:var(--muted);
+  margin:0;
+}
+.version-badge{
+  display:inline-block;
+  padding:5px 12px;
+  margin-bottom:14px;
+  background:#285675;
+  border:1px solid #5686a4;
+  border-radius:3px;
+  color:#8bc53f;
+  font-weight:bold;
+  font-size:12px;
+  letter-spacing:1px;
+}
+
+
+.distro-panel{
+  background:linear-gradient(145deg,#1b3144,#101d29);
+  border:1px solid var(--line);
+  padding:18px;
+  margin:-4px 0 16px;
+  box-shadow:inset 0 1px #ffffff0b;
+}
+.distro-panel-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:14px;
+  color:var(--muted);
+  font-size:13px;
+}
+.distro-panel-header strong{
+  color:#fff;
+  font-size:15px;
+}
+.distro-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+}
+.distro-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:14px 10px;
+  background:linear-gradient(145deg,#223d54,#152737);
+  border:1px solid #3c627d;
+  border-radius:4px;
+  text-decoration:none;
+  color:#d6e3ed;
+  transition:.15s;
+  text-align:center;
+}
+.distro-card:hover{
+  border-color:var(--blue);
+  background:linear-gradient(145deg,#2b4e6b,#193044);
+  color:#fff;
+  box-shadow:0 0 10px #4c9bc444;
+}
+.distro-card img{
+  width:42px;
+  height:42px;
+  object-fit:contain;
+}
+.distro-name{
+  font-size:13px;
+  font-weight:bold;
+  color:#fff;
+}
+.distro-hint{
+  font-size:11px;
+  color:var(--muted);
+}
+
+/* Scrollable containers for Features and Latest News on index.html */
+.scroll-box{
+  background:linear-gradient(145deg,#142433,#0e1924);
+  border:1px solid var(--line);
+  box-shadow:inset 0 2px 8px #0008,0 3px 9px #0006;
+  padding:16px;
+  scrollbar-width:thin;
+  scrollbar-color:#4b7fa1 #101e2b;
+}
+.scroll-box::-webkit-scrollbar{
+  width:10px;
+  height:10px;
+}
+.scroll-box::-webkit-scrollbar-track{
+  background:#101e2b;
+  border-left:1px solid #264257;
+}
+.scroll-box::-webkit-scrollbar-thumb{
+  background:linear-gradient(#5388aa,#2d5672);
+  border:1px solid #6fa5c7;
+  border-radius:3px;
+}
+.scroll-box::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(#66c0f4,#3a7296);
+}
+.features-scroll{
+  overflow-x:auto;
+  overflow-y:auto;
+  max-height:250px;
+}
+.features-scroll .features{
+  display:flex;
+  flex-wrap:nowrap;
+  gap:16px;
+  margin:0;
+}
+.features-scroll .feature{
+  flex:0 0 260px;
+  min-width:260px;
+}
+.news-scroll{
+  max-height:460px;
+  overflow-y:auto;
+  padding-right:14px;
+}
+.news-scroll .news-box:last-child{
+  margin-bottom:0;
+}

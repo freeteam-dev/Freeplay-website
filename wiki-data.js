@@ -38,7 +38,7 @@ const WIKI_ARTICLES = [
     "updated": "2026-12-21",
     "author": "Local Draft",
     "summary": "Frps - Wierd accessories",
-    "body": "<h1>Why is there Wierd Shape Models in accessories?</h1><p>well, this Freeplay Sandbox Test i just add some test dummy like you see i photo its character i use it to test these shape of accessories but i replace some high-poly characters and i dont have time to search models. its kinda looks like roblox combined with minecraft but soon i will add new  accessories instead of blocky accessories</p>"
+    "body": "<h1>Why is there Wierd Shape Models in accessories?</h1><p>well, this Freeplay Sandbox it was called My samdbox build test (not part 1) i just add some test dummy like you see in photo character i use it to test these shape of accessories to get system find head,hands..etc but i replace some high-poly characters and i dont have time to search models. its kinda looks like roblox combined with minecraft but soon i will add new  accessories instead of blocky accessories</p>"
   },
   {
     "id": "history-of-freeplay",

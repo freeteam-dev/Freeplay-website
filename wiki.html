@@ -79,13 +79,11 @@
         </div>
 
         <div class="side-box">
-            <div class="side-head">Categories</div>
-            <ul class="side-list" id="sidebar-categories-list">
-                <li><a href="#" data-category="history">History</a></li>
-                <li><a href="#" data-category="unreleased">Unreleased Versions</a></li>
-                <li><a href="#" data-category="documentary">Documentary</a></li>
-                <li><a href="#" data-category="devlog">Devlog</a></li>
-                <li><a href="#" data-category="features">Added Features</a></li>
+            <div class="side-head">History</div>
+            <ul class="side-list">
+                <li><a href="#" id="btn-open-add">+ Add Article</a></li>
+                <li><a href="#" id="btn-export-js">Export wiki-data.js</a></li>
+                <li><a href="#" id="btn-reset-local">Reset Local Changes</a></li>
             </ul>
         </div>
 
@@ -107,6 +105,47 @@
 <!-- FOOTER -->
 <div class="footer">
     © FreeTeam 2026 — Freeplay Sandbox Wiki
+</div>
+
+<!-- ADD ARTICLE MODAL -->
+<div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="modal-head">
+            <span>Add New Wiki Article</span>
+            <button id="btn-close-modal" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <form id="add-article-form" class="modal-body">
+            <div class="form-row">
+                <label for="art-title">Title</label>
+                <input id="art-title" class="wiki-input" type="text" required placeholder="e.g. Version 1.2 Changes">
+            </div>
+            <div class="form-row">
+                <label for="art-category">Category</label>
+                <select id="art-category" class="wiki-input"></select>
+            </div>
+            <div class="form-row">
+                <label for="art-icon">Icon Path (PNG in src/)</label>
+                <input id="art-icon" class="wiki-input" type="text" value="src/book_open.png" placeholder="src/map.png">
+            </div>
+            <div class="form-row">
+                <label for="art-image">Photo Path (in screenshots/ — leave empty for a placeholder)</label>
+                <input id="art-image" class="wiki-input" type="text" placeholder="screenshots/s1.PNG">
+            </div>
+            <div class="form-row">
+                <label for="art-summary">Short Summary</label>
+                <input id="art-summary" class="wiki-input" type="text" required placeholder="One-line summary shown in listings">
+            </div>
+            <div class="form-row">
+                <label for="art-body">Article Body (HTML supported)</label>
+                <textarea id="art-body" class="wiki-textarea" rows="8" required placeholder="<h2>Overview</h2><p>Write your documentation here...</p>"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-steam">Save Article</button>
+                <button type="button" id="btn-copy-entry" class="btn-secondary">Copy JS Entry</button>
+                <button type="button" id="btn-cancel-modal" class="btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
 </div>
 
 <script src="wiki-data.js"></script>

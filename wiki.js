@@ -1,28 +1,6 @@
 (() => {
-  const STORAGE_KEY = "freeplay_wiki_custom_articles_v1";
-
-  function loadCustomArticles() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
-    } catch {
-      return [];
-    }
-  }
-
-  function saveCustomArticles(list) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-  }
-
   function getAllArticles() {
-    return [...loadCustomArticles(), ...WIKI_ARTICLES];
-  }
-
-  function slugify(str) {
-    return str
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "-")
-      .replace(/^-+|-+$/g, "");
+    return [...WIKI_ARTICLES];
   }
 
   function escapeHtml(str) {
@@ -38,16 +16,6 @@
   const recentEl = document.getElementById("recent-changes-list");
   const searchInput = document.getElementById("wiki-search");
   const searchResults = document.getElementById("search-results");
-  const addModal = document.getElementById("add-modal");
-  const addForm = document.getElementById("add-article-form");
-  const catSelect = document.getElementById("art-category");
-
-  function populateCategories() {
-    catSelect.innerHTML = WIKI_CATEGORIES.map(
-      (c) => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.title)}</option>`
-    ).join("");
-  }
-
   function renderRecentChanges() {
     const articles = [...getAllArticles()]
       .sort((a, b) => (b.updated || "").localeCompare(a.updated || ""))
@@ -89,7 +57,7 @@
               </li>`
             )
             .join("")
-        : `<li><span class="portal-summary">No articles yet. Click + Add Article to create one.</span></li>`;
+        : `<li><span class="portal-summary">No articles yet.</span></li>`;
 
       return `
         <section class="portal-box">
@@ -168,6 +136,32 @@
     `;
   }
 
+  function renderCategory(id) {
+    const cat = WIKI_CATEGORIES.find((c) => c.id === id);
+    if (!cat) return renderHome();
+    const items = getAllArticles().filter((a) => a.category === id);
+    breadcrumbsEl.innerHTML = `<a href="#" data-nav="home">Main Page</a> &raquo; <span>${escapeHtml(cat.title)}</span>`;
+    contentEl.innerHTML = `
+      <h1 class="article-title">${escapeHtml(cat.title)}</h1>
+      <ul class="portal-list">${
+        items.length
+          ? items
+              .map(
+                (a) => `
+            <li class="has-thumb">
+              <img src="${articleImg(a)}" class="list-thumb" alt="" onerror="this.src='src/placeholder.svg'" />
+              <div>
+                <a href="#" data-article="${escapeHtml(a.id)}">${escapeHtml(a.title)}</a>
+                <span class="portal-summary">${escapeHtml(a.summary || "")}</span>
+              </div>
+            </li>`
+              )
+              .join("")
+          : `<li><span class="portal-summary">No articles yet.</span></li>`
+      }</ul>
+    `;
+  }
+
   // Click delegation
   document.addEventListener("click", (e) => {
     const nav = e.target.closest("[data-nav]");
@@ -175,6 +169,12 @@
       e.preventDefault();
       if (nav.dataset.nav === "home") renderHome();
       if (nav.dataset.nav === "all") renderAllArticles();
+      return;
+    }
+    const catLink = e.target.closest("[data-category]");
+    if (catLink) {
+      e.preventDefault();
+      renderCategory(catLink.dataset.category);
       return;
     }
     const art = e.target.closest("[data-article]");
@@ -206,78 +206,6 @@
     searchResults.classList.remove("hidden");
   });
 
-  // Modal controls
-  function openModal() { addModal.classList.remove("hidden"); }
-  function closeModal() { addModal.classList.add("hidden"); }
-
-  document.getElementById("btn-open-add").addEventListener("click", (e) => {
-    e.preventDefault();
-    openModal();
-  });
-  document.getElementById("btn-close-modal").addEventListener("click", closeModal);
-  document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
-
-  function buildFormArticle() {
-    const title = document.getElementById("art-title").value.trim();
-    return {
-      id: slugify(title) || "article-" + Date.now(),
-      title,
-      category: document.getElementById("art-category").value,
-      icon: document.getElementById("art-icon").value.trim() || "src/book_open.png",
-      image: document.getElementById("art-image").value.trim(),
-      updated: new Date().toISOString().slice(0, 10),
-      author: "Local Draft",
-      summary: document.getElementById("art-summary").value.trim(),
-      body: document.getElementById("art-body").value.trim()
-    };
-  }
-
-  addForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const entry = buildFormArticle();
-    const custom = loadCustomArticles();
-    custom.unshift(entry);
-    saveCustomArticles(custom);
-    addForm.reset();
-    closeModal();
-    renderRecentChanges();
-    renderArticle(entry.id);
-  });
-
-  document.getElementById("btn-copy-entry").addEventListener("click", async () => {
-    const entry = buildFormArticle();
-    const snippet = JSON.stringify(entry, null, 2) + ",";
-    try {
-      await navigator.clipboard.writeText(snippet);
-      alert("Copied JS entry to clipboard! Paste it into WIKI_ARTICLES in wiki-data.js.");
-    } catch {
-      prompt("Copy this JS entry into wiki-data.js:", snippet);
-    }
-  });
-
-  document.getElementById("btn-export-js").addEventListener("click", (e) => {
-    e.preventDefault();
-    const exported =
-      `// Easy-to-edit Freeplay Sandbox Wiki Data\n\n` +
-      `const WIKI_CATEGORIES = ${JSON.stringify(WIKI_CATEGORIES, null, 2)};\n\n` +
-      `const WIKI_ARTICLES = ${JSON.stringify(getAllArticles(), null, 2)};\n`;
-    const blob = new Blob([exported], { type: "text/javascript" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wiki-data.js";
-    a.click();
-    URL.revokeObjectURL(url);
-  });
-
-  document.getElementById("btn-reset-local").addEventListener("click", (e) => {
-    e.preventDefault();
-    localStorage.removeItem(STORAGE_KEY);
-    renderRecentChanges();
-    renderHome();
-  });
-
-  populateCategories();
   renderRecentChanges();
   renderHome();
 })();

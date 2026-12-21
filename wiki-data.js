@@ -34,9 +34,9 @@ const WIKI_ARTICLES = [
     "title": "Why is there Wierd Shape Models in accessories?",
     "category": "documentary",
     "icon": "src/note.png",
-    "image": "screenshots/n4.PNG",
+    "image": "screenshots/n4.png",
     "updated": "2026-12-21",
-    "author": "Farid",
+    "author": "Local Draft",
     "summary": "Frps - Wierd accessories",
     "body": "<h1>Why is there Wierd Shape Models in accessories?</h1><p>well, this Freeplay Sandbox Test i just add some test dummy like you see i photo its character i use it to test these shape of accessories but i replace some high-poly characters and i dont have time to search models. its kinda looks like roblox combined with minecraft but soon i will add new  accessories instead of blocky accessories</p>"
   },
@@ -55,7 +55,7 @@ const WIKI_ARTICLES = [
     "id": "unreleased-1-2",
     "title": "Version 1.2 (unreleased)",
     "category": "unreleased",
-	"image": "https://www.techadvisor.com/wp-content/uploads/2023/04/Learn_to_code.jpg?quality=50&strip=all&w=1024",
+    "image": "https://www.techadvisor.com/wp-content/uploads/2023/04/Learn_to_code.jpg?quality=50&strip=all&w=1024",
     "icon": "src/application_view_tile.png",
     "updated": "2026-12-20",
     "author": "Farid",
@@ -66,7 +66,7 @@ const WIKI_ARTICLES = [
     "id": "unreleased-1-5",
     "title": "Version 1.5 and the Workshop (unreleased)",
     "category": "unreleased",
-	"image": "https://www.techadvisor.com/wp-content/uploads/2023/04/Learn_to_code.jpg?quality=50&strip=all&w=1024",
+    "image": "https://www.techadvisor.com/wp-content/uploads/2023/04/Learn_to_code.jpg?quality=50&strip=all&w=1024",
     "icon": "src/bricks.png",
     "updated": "2026-12-20",
     "author": "Farid",
@@ -81,62 +81,4 @@ const WIKI_ARTICLES = [
     "icon": "src/film.png",
     "updated": "2026-12-20",
     "author": "Farid",
-    "summary": "Why Freeplay Sandbox exists and how it is made.",
-    "body": "\n      <h2>Why make it</h2>\n      <p>A sandbox where you can build a house, then destroy it with a disaster. Everything in the game grew from that wish.</p>\n      <h2>How it is made</h2>\n      <p>The game is built one part at a time: first the interface, then the in-game tools, then building, multiplayer and the spawn menu.</p>\n      <h2>Its own game</h2>\n      <p>Freeplay Sandbox is its own game with its own tools, and Community-made models</p>\n    "
-  },
-  {
-    "id": "devlog-dec-2026",
-    "title": "Devlog: December 2026",
-	"image": "https://www.techadvisor.com/wp-content/uploads/2023/04/Learn_to_code.jpg?quality=50&strip=all&w=1024",
-    "category": "devlog",
-    "icon": "src/newspaper.png",
-    "updated": "2026-12-20",
-    "author": "Farid",
-    "summary": "1.0 beta 1 released and the Workshop moved to 1.5.",
-    "body": "\n      <h2>1.0 beta 1</h2>\n      <p>First public demo released. Known issue: ragdoll glitch.</p>\n      <h2>Workshop</h2>\n      <p>The Workshop needs a lot of work, so it moves to update 1.5.</p>\n    "
-  },
-  {
-    "id": "feature-weapons",
-    "image": "screenshots/s2.PNG",
-    "title": "Weapons",
-    "category": "features",
-    "icon": "src/bomb.png",
-    "updated": "2026-12-20",
-    "author": "Farid",
-    "summary": "Weapons with first-person viewmodels.",
-    "body": "<h2>Weapons</h2><p>Added in 1.0 beta 1.</p>"
-  },
-  {
-    "id": "feature-building-tool",
-    "image": "screenshots/s1.PNG",
-    "title": "Building Tool",
-    "category": "features",
-    "icon": "src/house.png",
-    "updated": "2026-12-20",
-    "author": "Farid",
-    "summary": "Spawn props, grab them and build your own house.",
-    "body": "<h2>Building Tool</h2><p>Added in 1.0 beta 1.</p>"
-  },
-  {
-    "id": "feature-disasters",
-    "title": "Disasters",
-	"image": "screenshots/s5.PNG",
-    "category": "features",
-    "icon": "src/disasters.png",
-    "updated": "2026-12-20",
-    "author": "Farid",
-    "summary": "Events that destroy what you built.",
-    "body": "<h2>Disasters</h2><p>Added in 1.0 beta 1.</p>"
-  },
-  {
-    "id": "feature-playermodels",
-    "image": "screenshots/n2.PNG",
-    "title": "Playermodels",
-    "category": "features",
-    "icon": "src/user.png",
-    "updated": "2026-12-20",
-    "author": "Farid",
-    "summary": "Customize your character with skins and models.",
-    "body": "<h2>Playermodels</h2><p>Added in 1.0 beta 1.</p>"
-  }
-];
+    "summary": "Why Freeplay

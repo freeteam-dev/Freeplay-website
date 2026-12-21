@@ -34,9 +34,9 @@ const WIKI_ARTICLES = [
     "title": "Why is there Wierd Shape Models in accessories?",
     "category": "documentary",
     "icon": "src/note.png",
-    "image": "screenshots/n4.png",
+    "image": "screenshots/n4.PNG",
     "updated": "2026-12-21",
-    "author": "Local Draft",
+    "author": "Farid",
     "summary": "Frps - Wierd accessories",
     "body": "<h1>Why is there Wierd Shape Models in accessories?</h1><p>well, this Freeplay Sandbox Test i just add some test dummy like you see i photo its character i use it to test these shape of accessories but i replace some high-poly characters and i dont have time to search models. its kinda looks like roblox combined with minecraft but soon i will add new  accessories instead of blocky accessories</p>"
   },

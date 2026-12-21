@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://freeteam-dev.github.io/Freeplay-website/sitemap.xml

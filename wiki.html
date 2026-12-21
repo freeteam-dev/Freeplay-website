@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freeplay Sandbox Wiki</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="steam2010-dark.css">
+<link rel="stylesheet" href="wiki.css">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="logo">
+        <a href="index.html">
+            <img src="logo.png" alt="Freeplay Sandbox">
+        </a>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">
+            <img src="src/house.png" class="icon" alt="">
+            Home
+        </a>
+        <a href="news.html">
+            <img src="src/newspaper.png" class="icon" alt="">
+            News
+        </a>
+        <a href="downloads.html">
+            <img src="src/arrow_down.png" class="icon" alt="">
+            Downloads
+        </a>
+        <a href="workshop.html">
+            <img src="src/bricks.png" class="icon" alt="">
+            Workshop
+        </a>
+        <a href="wiki.html" class="active">
+            <img src="src/book_open.png" class="icon" alt="">
+            Wiki
+        </a>
+        <a href="https://faridsmodcommunity.boards.net/">
+            <img src="src/application_form.png" class="icon" alt="">
+            Forum
+        </a>
+    </div>
+</div>
+
+<!-- HERO -->
+<div class="hero wiki-hero" style="background-image: url('screenshots/h1.PNG');">
+    <div class="hero-content">
+        <h1>Freeplay Sandbox Wiki</h1>
+        <p>Documentation, History, Unreleased stuff and Version Archive.</p>
+    </div>
+</div>
+
+<!-- WIKI SHELL -->
+<div class="wiki-shell">
+    <!-- Left Sidebar -->
+    <aside class="wiki-sidebar">
+        <div class="side-box">
+            <div class="side-head">Search</div>
+            <div class="side-body">
+                <input type="text" id="wiki-search" class="wiki-input" placeholder="Search wiki articles..." autocomplete="off">
+                <div id="search-results" class="search-results hidden"></div>
+            </div>
+        </div>
+
+        <div class="side-box">
+            <div class="side-head">Navigation</div>
+            <ul class="side-list">
+                <li><a href="#" data-nav="home">Main Page</a></li>
+                <li><a href="#" data-nav="all">All Articles</a></li>
+                <li><a href="downloads.html">Downloads Hub</a></li>
+                <li><a href="workshop.html">Workshop (1.5)</a></li>
+            </ul>
+        </div>
+
+        <div class="side-box">
+            <div class="side-head">History</div>
+            <ul class="side-list">
+                <li><a href="#" id="btn-open-add">+ Add Article</a></li>
+                <li><a href="#" id="btn-export-js">Export wiki-data.js</a></li>
+                <li><a href="#" id="btn-reset-local">Reset Local Changes</a></li>
+            </ul>
+        </div>
+
+        <div class="side-box">
+            <div class="side-head">Recent Changes</div>
+            <ul class="side-list" id="recent-changes-list"></ul>
+        </div>
+    </aside>
+
+    <!-- Main Wiki Content -->
+    <main class="wiki-main">
+        <div class="wiki-breadcrumbs" id="wiki-breadcrumbs">
+            <a href="#" data-nav="home">Main Page</a>
+        </div>
+        <div id="wiki-content"></div>
+    </main>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+    © FreeTeam 2026 — Freeplay Sandbox Wiki
+</div>
+
+<!-- ADD ARTICLE MODAL -->
+<div id="add-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <div class="modal-head">
+            <span>Add New Wiki Article</span>
+            <button id="btn-close-modal" class="modal-close" aria-label="Close">&times;</button>
+        </div>
+        <form id="add-article-form" class="modal-body">
+            <div class="form-row">
+                <label for="art-title">Title</label>
+                <input id="art-title" class="wiki-input" type="text" required placeholder="e.g. Version 1.2 Changes">
+            </div>
+            <div class="form-row">
+                <label for="art-category">Category</label>
+                <select id="art-category" class="wiki-input"></select>
+            </div>
+            <div class="form-row">
+                <label for="art-icon">Icon Path (PNG in src/)</label>
+                <input id="art-icon" class="wiki-input" type="text" value="src/book_open.png" placeholder="src/map.png">
+            </div>
+            <div class="form-row">
+                <label for="art-image">Photo Path (in screenshots/ — leave empty for a placeholder)</label>
+                <input id="art-image" class="wiki-input" type="text" placeholder="screenshots/s1.PNG">
+            </div>
+            <div class="form-row">
+                <label for="art-summary">Short Summary</label>
+                <input id="art-summary" class="wiki-input" type="text" required placeholder="One-line summary shown in listings">
+            </div>
+            <div class="form-row">
+                <label for="art-body">Article Body (HTML supported)</label>
+                <textarea id="art-body" class="wiki-textarea" rows="8" required placeholder="<h2>Overview</h2><p>Write your documentation here...</p>"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-steam">Save Article</button>
+                <button type="button" id="btn-copy-entry" class="btn-secondary">Copy JS Entry</button>
+                <button type="button" id="btn-cancel-modal" class="btn-secondary">Cancel</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="wiki-data.js"></script>
+<script src="wiki.js"></script>
+</body>
+</html>
